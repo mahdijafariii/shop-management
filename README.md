@@ -1,53 +1,80 @@
-# Store Project
+<p align="center">
+  <img src="./assets/banner.svg" width="100%" alt="Shop Management" />
+</p>
 
-A fully functional **e-commerce platform** built with **ASP.NET Core**, **Redis**, and **MongoDB**. This platform supports **multi-vendor functionality** and offers various management features like vendor, product, category, order, and comment management. It also integrates with **Zarinpal** for handling payments.
+<div align="center">
+
+[![ASP.NET Core](https://img.shields.io/badge/ASP.NET_Core-Web_API-512BD4?style=flat&logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
+[![MongoDB](https://img.shields.io/badge/Database-MongoDB-47A248?style=flat&logo=mongodb&logoColor=white)](https://www.mongodb.com/)
+[![Redis](https://img.shields.io/badge/Cache-Redis-DC382D?style=flat&logo=redis&logoColor=white)](https://redis.io/)
+[![Zarinpal](https://img.shields.io/badge/Payments-Zarinpal-FFC107?style=flat)](#features)
+
+</div>
+
+A multi-vendor **e-commerce backend platform** built with **ASP.NET Core**, **MongoDB**, and **Redis**, featuring role-based access control, vendor/product/order management, and **Zarinpal** payment gateway integration.
+
+---
 
 ## Features
 
-- **Multi-Vendor Support**: Allows multiple vendors to sell products, each managing their own inventory.
-- **Vendor Management**: Admins can add, update, or delete vendor accounts, and manage product listings.
-- **Product Management**: Admins and vendors can add, update, and remove products.
-- **Category Management**: Create and manage categories and subcategories for better product organization.
-- **User Management**: Manage users, including registration, authentication, and role-based access.
-- **Comment Management**: Users can comment and leave reviews on products, which can be managed by admins.
-- **User Notes for Products**: Users can add personal notes about products.
-- **Zarinpal Integration**: Integrated with Zarinpal for secure payment processing of orders.
-- **Order Management**: Admins can manage orders including status updates and history tracking.
+- **Multi-Vendor Architecture:** Supports multiple independent vendors managing their own inventories and product listings.
+- **Catalog & Category Management:** Hierarchical categories and subcategories with full product CRUD for admins and vendors.
+- **User & Role Management:** Registration, authentication, and role-based authorization.
+- **Reviews & Personal Notes:** Customer product comments/reviews with admin moderation, plus personal user notes on products.
+- **Order & Payment Processing:** Full order lifecycle tracking integrated with **Zarinpal** for online payment verification.
+- **Redis Caching:** Improves read performance and session/state handling alongside MongoDB persistence.
 
-## Technologies Used
+---
 
-- **ASP.NET Core**: The main framework for building the web application.
-- **Redis**: Used for caching, session management, and improving performance.
-- **MongoDB**: A NoSQL database used for storing product, user, vendor, and order data.
-- **Zarinpal**: A popular payment gateway for processing payments on the platform.
+## Tech Stack
 
-## Setup Instructions
+- **Framework:** ASP.NET Core Web API (`C#`)
+- **Primary Database:** MongoDB
+- **Caching Layer:** Redis
+- **Payment Gateway:** Zarinpal
+
+---
+
+## Project Structure
+
+```text
+shop-management/
+└── online shop/
+    ├── online shop.sln
+    └── online shop/
+        ├── Controller/         # API endpoints
+        ├── Services/           # Business logic & Zarinpal integration
+        ├── Repositories/       # MongoDB & Redis data access
+        ├── Model/              # Domain models
+        ├── DTO/                # Request/response contracts
+        ├── Middleware/         # Custom request pipeline middleware
+        ├── Validator/          # Input validation rules
+        ├── Exception/          # Custom exception handling
+        ├── Program.cs
+        └── Startup.cs
+```
+
+---
+
+## Getting Started
 
 ### Prerequisites
-
-Ensure you have the following installed:
-
-- [ASP.NET Core SDK](https://dotnet.microsoft.com/download/dotnet)
+- [.NET SDK](https://dotnet.microsoft.com/download/dotnet)
 - [MongoDB](https://www.mongodb.com/try/download/community)
 - [Redis](https://redis.io/download)
 - [Zarinpal Merchant Account](https://www.zarinpal.com/)
 
-### Installation
+### Setup & Run
 
-Clone the repository:
 ```bash
 git clone https://github.com/mahdijafariii/shop-management.git
-cd shop-management
-```
-Restore project dependencies:
-```
+cd "shop-management/online shop/online shop"
 dotnet restore
 ```
-Set up your MongoDB and Redis instances:
-Run MongoDB locally or use a cloud instance.
-Set up Redis locally or use a Redis cloud service.
-Update the appsettings.json file with your MongoDB, Redis, and Zarinpal configurations:
-```
+
+Update `appsettings.json` with your MongoDB, Redis, and Zarinpal credentials:
+
+```json
 {
   "MongoDbSettings": {
     "ConnectionString": "mongodb://localhost:27017",
@@ -62,6 +89,9 @@ Update the appsettings.json file with your MongoDB, Redis, and Zarinpal configur
   }
 }
 ```
-```
+
+Run the application:
+
+```bash
 dotnet run
 ```
